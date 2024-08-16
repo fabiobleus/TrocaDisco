@@ -6,6 +6,8 @@ const proposalRouter = Router();
 
 proposalRouter.post("/proposal", proposalController.createProposal);
 proposalRouter.put("/proposal", proposalController.alterProposal);
+proposalRouter.put("/proposal/buyer/:idUserProposal", proposalController.getSendProposal);
+proposalRouter.put("/proposal/seller/:idProductUser", proposalController.getReceiveProposal);
 // proposalRouter.delete("/product/:id", auth, productController.productDelete);
 
 proposalRouter.get("/proposal/:id", proposalController.getAllProposal);

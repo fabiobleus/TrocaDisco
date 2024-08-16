@@ -8,7 +8,7 @@ export const createProposal = async (req, res) => {
         }
 
         );
-        res.status(200).json({ proposalCreate: proposalCreate._id });
+        res.status(200).json({ proposalCreate: proposalCreate.conversation });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -39,6 +39,30 @@ export const getAllProposal = async (req, res) => {
     const { id } = req.params;
     try {
         const allProposal = await proposalModel.findOne({_id: id});
+        res.status(200).json({ allProposal });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+
+export const getSendProposal = async (req, res) => {
+   
+    const { idUserProposal } = req.params;
+    try {
+        const allProposal = await proposalModel.findOne({idUserProposal: idUserProposal});
+        
+        res.status(200).json({ allProposal });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+export const getReceiveProposal = async (req, res) => {
+   
+    const { idProductUser } = req.params;
+    try {
+        const allProposal = await proposalModel.findOne({idProductUser: idProductUser});
         res.status(200).json({ allProposal });
     } catch (error) {
         res.status(500).json({ error: error.message });

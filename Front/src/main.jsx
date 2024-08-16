@@ -10,6 +10,7 @@ import CreateProduct from './pages/createProduct.jsx';
 import LoginUser from './pages/loginUser.jsx';
 import ProfilePage from './pages/profilePage.jsx';
 import Product from './pages/product.jsx';
+import MyAccount from './pages/myAccount.jsx';
 
 const router = createBrowserRouter([
   {
@@ -48,6 +49,14 @@ const router = createBrowserRouter([
   {
     path: "/profile-page",
     element: <ProfilePage/>
+  },
+  {
+    path: "/my-account",
+    element: <MyAccount type='MyAccount'/>
+  },
+  {
+    path: "/my-ads/",
+    element: <MyAccount type='MyAds'/>
   },
 
 

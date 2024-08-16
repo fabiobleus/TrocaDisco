@@ -62,13 +62,14 @@ export const productGet = async (req, res) => {
         const seller = await userModel.findOne({ _id: idSellerUser });
         let returnJson = {product, seller};
 
-        if (req.body.tktd) {
+        if (!!req.body.tktd) {
             const { tktd } = req.body;
             const idUserT = jwt.decode(tktd, process.env.HASHTOKEN);
             
             if (idUserT !== idSellerUser) {
                 proposal = await proposalModel.findOne({ idProduct: id, idUserProposal: idUserT.idUser });
-                returnJson = {product, seller,proposal};
+                returnJson = {product, seller,proposal, idBuyer:idUserT.idUser};
+
             }
         };
 
@@ -99,8 +100,8 @@ export const productFindUser = async (req, res) => {
     const idUserT = jwt.decode(req.headers.auth, process.env.HASHTOKEN)
     try {
         // const { idUser } = req.params;
-        const product = await productModel.findOne({ idUser: idUserT.idUser });
-        res.status(200).json({ product: product });
+        const product = await productModel.find({ idUser: idUserT.idUser });
+        res.status(200).json({ idUser: idUserT.idUser, product: product });
     } catch (error) {
         res.status(500).json({ idUserT: idUserT.idUser });
     }

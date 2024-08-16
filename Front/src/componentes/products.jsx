@@ -44,8 +44,6 @@ function Products() {
     let urla;
     // console.log(!!params.title)
     // console.log(params.category)
-    console.log(params)
-
 
     if (params.title !== undefined) {
       urla = 'http://localhost:3000/api/product/name/' + params.title
